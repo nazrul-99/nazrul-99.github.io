@@ -25,7 +25,7 @@
 - id: "geotoken"
   title: "GeoToken: Differentiable 3D Voxel Tokenization for Geometric Spatial Reasoning in VLMs"
   authors: ["Md. Asiful Islam Miah", "Md. Nazrul Islam", "S M Taslim Uddin Raju", "Hamdi Altaheri"]
-  venue: "AAAI 2027"
+  venue: ""
   year: 2026
   type: "conference"
   status: "under-review"
@@ -52,7 +52,7 @@
   anonymized: false
   equal_contribution: []
   links:
-    paper: "https://drive.google.com/file/d/1UDr-B_FffHD4PoJ-6FCMyF1hHBAY2T0h/view?usp=drive_link"
+    paper: "https://drive.google.com/file/d/1R4dmxaaMD1h1hkQ2uGMLXkFLr2CRSHqB/view?usp=drive_link"
   bibtex: |
     @inproceedings{islam2026low,
       author    = {Islam, Md. Nazrul and Belali, Md. Habibullah},
@@ -78,7 +78,8 @@
   status: "in-press"
   anonymized: false
   equal_contribution: []
-  links: {}
+  links:
+    paper: "https://drive.google.com/file/d/1I1xx_GDnotsTqfZFQiIcfj-wcMIrRXrT/view?usp=sharing"
   bibtex: |
     @inproceedings{alvi2026internal,
       author    = {Alvi, Md. Arifur Rahman and Saif, Abdullah Al and Islam, Md. Nazrul and Belali, Md. Habibullah},
