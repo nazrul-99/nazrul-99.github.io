@@ -41,6 +41,12 @@ teaching:
     period: "February 2024 – Present"
     bullets:
       - "Supervise six undergraduates on Final Year Design Projects in machine learning and NLP, including PredictorProbe."
+    # Course websites, shown as pills under the card.
+    materials:
+      - title: "Theory of Computing"
+        url: "https://nazrul-99.github.io/toc/"
+      - title: "Structured Programming Language"
+        url: "https://nazrul-99.github.io/spl/"
   - role: "Lecturer"
     institution: "Dept. of CSE, Uttara University, Dhaka, Bangladesh"
     period: "July 2023 – February 2024"

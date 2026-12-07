@@ -371,6 +371,9 @@ def check_education(edu):
         check_dated(t, "period", label)
         if len(t.get("bullets") or []) > 3:
             fail(f"{label}: {len(t['bullets'])} bullets, the card form allows at most 3")
+        for m in t.get("materials") or []:
+            if not m.get("title") or not str(m.get("url", "")).startswith("https://"):
+                fail(f"{label}: each material needs a title and an absolute https url")
     # honors and service share one shape: title, organisation, years,
     # optional location, optional bullets (at most three)
     for key in ("honors", "service"):

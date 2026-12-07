@@ -175,6 +175,9 @@
             {% for b in (t.bullets or [])[:3] %}<li>{{ b }}</li>{% endfor %}
           </ul>
           {% endif %}
+          {% if t.materials %}
+          <p class="card-actions">{% for m in t.materials %}<a class="btn-pill" href="{{ m.url }}" target="_blank" rel="noopener noreferrer">{{ m.title }}</a> {% endfor %}</p>
+          {% endif %}
         </article>
       </li>
       {% endfor %}
