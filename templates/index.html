@@ -176,7 +176,7 @@
           </ul>
           {% endif %}
           {% if t.materials %}
-          <p class="card-actions">{% for m in t.materials %}<a class="btn-pill" href="{{ m.url }}" target="_blank" rel="noopener noreferrer">{{ m.title }}</a> {% endfor %}</p>
+          <p class="card-actions materials"><span class="materials-label">Course sites</span>{% for m in t.materials %}<a class="btn-pill" href="{{ m.url }}" target="_blank" rel="noopener noreferrer">{{ m.title }}</a> {% endfor %}</p>
           {% endif %}
         </article>
       </li>

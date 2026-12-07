@@ -414,6 +414,20 @@ main > .section:nth-child(even) .tl-item::before { border-color: var(--section-a
 
 .btn-pill:hover { color: #fff; background: var(--primary); }
 
+/* Teaching card: course-site row set off under the bullets. */
+.materials {
+  margin-top: 1rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--border);
+}
+.materials-label {
+  display: block;
+  margin-bottom: .1rem;
+  font-size: .8rem;
+  color: var(--muted);
+}
+#teaching .btn-pill { padding: .35rem 1rem; font-weight: 500; }
+
 /* --- Publications: compact list ------------------------------------------ */
 
 .pub + .pub { margin-top: 1.75rem; }
