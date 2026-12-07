@@ -36,11 +36,9 @@ degrees:
 
 teaching:
   - role: "Lecturer"
-    course: "programming, numerical methods, and introductory AI"
+    course: "structured programming, numerical methods, theory of computing, and introductory AI"
     institution: "Dept. of CSE, Southeast University, Dhaka, Bangladesh"
     period: "February 2024 – Present"
-    bullets:
-      - "Supervise six undergraduates on Final Year Design Projects in machine learning and NLP, including PredictorProbe."
     # Course websites, shown as pills under the card.
     materials:
       - title: "Theory of Computing"
