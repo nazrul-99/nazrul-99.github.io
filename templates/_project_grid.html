@@ -1,0 +1,18 @@
+{# The project cards, shared by index.html (full = false) and projects.html
+   (full = true). Ongoing research projects (projects.yml `ongoing: true`)
+   come first under their own heading; the rest follow under "Earlier
+   Projects". With no ongoing project the grid renders with no headings. #}
+{% set ongoing = projects | selectattr("ongoing") | list %}
+{% set others = projects | rejectattr("ongoing") | list %}
+{% if ongoing %}
+<h2 class="subsection-title">Ongoing Research Projects</h2>
+<div class="card-grid">
+  {% for project in ongoing %}{% include "_project_card.html" %}{% endfor %}
+</div>
+{% endif %}
+{% if others %}
+{% if ongoing %}<h2 class="subsection-title">Earlier Projects</h2>{% endif %}
+<div class="card-grid">
+  {% for project in others %}{% include "_project_card.html" %}{% endfor %}
+</div>
+{% endif %}

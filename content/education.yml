@@ -4,7 +4,8 @@
 #   - degree: "B.Sc. in Computer Science and Engineering"
 #     institution: "Example University"
 #     period: "2019-2023"
-#     details: "Thesis on X. Relevant coursework, if notable."
+#     details:                           # optional; one line each, under the years
+#       - "Thesis on X."
 # teaching:
 #   - role: "Lecturer"
 #     course: "Course Name"              # optional; rendered as "Teaching: ..."
@@ -32,18 +33,24 @@ degrees:
   - degree: "B.Sc. in Computer Science & Engineering"
     institution: "Khulna University of Engineering & Technology (KUET), Khulna, Bangladesh"
     period: "January 2018 – February 2023"
-    details: "CGPA 3.68/4.00, ranked 25th of 127 in the graduating class (top 20%)"
+    # As printed on the certificate and transcript. The transcript gives no
+    # rank and no percentile, so neither is stated.
+    details:
+      - "CGPA 3.68 / 4.00 (25 of the 127 students in the class had an equal or better CGPA)."
+      - "Thesis: BCI-Oriented EEG Signal Analysis and Classification (joint thesis with Towsif Ahamed Labib; supervisor: Prof. Dr. M. M. A. Hashem)."
 
 teaching:
   - role: "Lecturer"
-    course: "structured programming, numerical methods, theory of computing, and introductory AI"
+    course: "structured programming, numerical methods, theory of computing, and introductory AI."
     institution: "Dept. of CSE, Southeast University, Dhaka, Bangladesh"
     period: "February 2024 – Present"
+    bullets:
+      - "Supervision: undergraduate Final Year Design Project groups in machine learning and NLP."
     # Course websites, shown as pills under the card.
     materials:
       - title: "Theory of Computing"
         url: "https://nazrul-99.github.io/toc/"
-      - title: "Structured Programming Language"
+      - title: "Structured Programming in C"
         url: "https://nazrul-99.github.io/spl/"
   - role: "Lecturer"
     institution: "Dept. of CSE, Uttara University, Dhaka, Bangladesh"
@@ -57,13 +64,17 @@ honors:
   - title: "Ranked 10th globally and 1st among Bangladeshi teams, Indian Rover Design Challenge (IRDC) 2020"
     organisation: "Mars Society South Asia — Team Durbar, KUET"
     years: "2020"
-  - title: "Dean's Award"
+  # Name and figures as printed on the two KUET certificates ("Dean's List";
+  # the words "Dean's Award" are not on them).
+  - title: "Dean's List"
     organisation: "Faculty of Electrical and Electronic Engineering, KUET"
-    years: "AY 2018–2019 and 2019–2020"
+    years: "Academic Sessions 2018–2019 and 2019–2020"
+    bullets:
+      - "Academic Session 2018–2019 (Second Year): GPA 3.76 / 4.00."
+      - "Academic Session 2019–2020 (Third Year): GPA 3.87 / 4.00."
 
 # CV § LEADERSHIP & VOLUNTEER EXPERIENCE: the club role and the rover team.
-# The supervision line is part of the SEU lecturer role and sits under
-# teaching:. Order here does not matter: build.py sorts every timeline by
+# The supervision line is a bullet of the SEU lecturer role under teaching:. Order here does not matter: build.py sorts every timeline by
 # start date, newest first.
 service:
   - title: "Vice President"
@@ -72,12 +83,13 @@ service:
     bullets:
       - "Ran the club's activities and events."
       - "Led workshops on commonly used microcontrollers."
-  - title: "Programmer, Software Sub-Team"
-    organisation: "KUET Mars Rover (Team Durbar)"
+  # Role names and periods as printed on the KUET Mars Rover certificate.
+  - title: "Software Sub-Team Member and Senior Member"
+    organisation: "KUET Mars Rover: Team Durbar"
     years: "March 2019 – December 2022"
     bullets:
-      - "Senior Programmer: rover navigation and computer vision, including a lightweight CNN for object recognition."
-      - "Junior Programmer: worked with Arduino and Raspberry Pi to implement key rover systems."
+      - "Software Sub-Team Senior Member (September 2020 – December 2022): rover navigation and computer vision, including a lightweight CNN for object recognition."
+      - "Software Sub-Team Member (March 2019 – September 2020): worked with Arduino and Raspberry Pi to implement key rover systems."
 
 # FLAGS -- not guessed, needs your call:
 #

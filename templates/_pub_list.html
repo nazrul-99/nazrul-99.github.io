@@ -1,0 +1,23 @@
+{# The publication list, shared by index.html and publications.html so the
+   two pages can never drift apart. The main list first, its co-first-author
+   footnote under it, then student-led work the author supervised under its
+   own heading (publications.yml `supervised: true`). #}
+<div class="pub-list">
+  {% set ns2 = namespace(equal=false) %}
+  {% for year, entries in publications_by_year %}
+  {% for pub in entries %}
+  {% if "*" in (pub.authors_html or "") %}{% set ns2.equal = true %}{% endif %}
+  {% include "_pub_entry.html" %}
+  {% endfor %}
+  {% endfor %}
+</div>
+{% if ns2.equal %}<p class="footnote">* Co-first authors.</p>{% endif %}
+{% if supervised_publications %}
+<h2 class="subsection-title" id="supervised-student-work">Supervised Student Work</h2>
+<div class="pub-list">
+  {% for pub in supervised_publications %}
+  {% set show_summary = true %}
+  {% include "_pub_entry.html" %}
+  {% endfor %}
+</div>
+{% endif %}

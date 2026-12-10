@@ -6,12 +6,8 @@
 <section id="projects" class="section">
   <div class="container">
     <h1 class="section-title">Projects</h1>
-    <div class="card-grid">
-      {% for project in projects %}
-      {% set full = true %}
-      {% include "_project_card.html" %}
-      {% endfor %}
-    </div>
+    {% set full = true %}
+    {% include "_project_grid.html" %}
   </div>
 </section>
 {% endblock %}

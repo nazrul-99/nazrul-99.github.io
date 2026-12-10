@@ -10,51 +10,56 @@
 #   stack: ["Python", "PyTorch"]
 #   period: "2025"
 #   repo: "https://github.com/user/repo"  # renders as the Code pill; "" if none
+#   ongoing: false                        # true: listed under "Ongoing Research Projects"
+#   subtitle: ""                          # optional; one line under the title
 #   demo: ""
 #   featured: true
 #
-# Wording below follows the CV (v3, September 2026). The two ongoing research
-# projects sit first; each is also an entry in research_threads.yml `earlier`,
-# linked here through `project:`. Empty `role` means the CV states none.
+# The ongoing research projects sit first; PredictorProbe and FaithAudit are
+# also entries in research_threads.yml `earlier`, linked here through
+# `project:`. Empty `role` means none is stated.
+
+# Ongoing research projects: rendered first, under the heading "Ongoing
+# Research Projects". Not published, not accepted, not under review; never
+# describe them so.
+- id: "predictorprobe"
+  title: "PredictorProbe: Measuring Spatial Grounding in the I-JEPA Predictor"
+  ongoing: true
+  pitch: >
+    JEPA models train a predictor to infer a hidden region's representation from context and a positional query, and then discard it. Whether the predictor uses the position it is asked about has not been quantified. This project queries the frozen predictor at a patch position and ranks its output against every patch's true representation, which gives a localization accuracy with no labels and no training. Phase 1 (October 2026) ran the probe on four I-JEPA checkpoints.
+  description: ""
+  role: "I conceived and led the project. I formulated the problem, designed the method, experiments and code, and wrote the reports and the manuscript. A student team under my supervision ran the experiments."
+  stack: ["PyTorch"]
+  period: "2026 – present"
+  repo: "https://github.com/nazrul-99/jepa-spatial-probe"
+  demo: ""
+  featured: true
 
 - id: "faithaudit"
-  title: "FaithAudit: Do explainable deepfake detectors cite the region that caused their verdict?"
+  title: "FaithAudit: Do Deepfake Detectors Use the Regions They Cite? An Artifact-Free Counterfactual Audit of Region Explanations in Vision–Language and CNN Forgery Detectors"
+  subtitle: "Short title: FaithAudit: Do Deepfake Detectors Look Where They Point?"
+  ongoing: true
   pitch: >
-    Explainable forgery detectors are scored for plausibility or localization
-    overlap, never for whether the cited region drives the verdict. I test
-    that with counterfactuals that contain no synthetic pixels: every
-    face-swap frame has a frame-aligned authentic twin, so the authentic
-    region spliced back in is the counterfactual.
-  description: >
-    An identity splice controls for the seam. The codebase is complete and
-    self-tested, with control detectors of known faithfulness, Qwen2.5-VL and
-    CNN+Grad-CAM detectors, and a pre-registered development/test split.
-    First runs on FaceForensics++ are scheduled.
-  role: ""
-  stack: ["PyTorch", "Python"]
+    Explainable forgery detectors are scored for plausibility or localization overlap, never for whether the cited region drives the verdict. This project tests that with counterfactuals that contain no synthetic pixels: every face-swap frame has a frame-aligned authentic twin, so the authentic region spliced back in is the counterfactual, and an identity splice controls for the seam. Phase 1 (October 2026) built the audit on 8,479 paired FaceForensics++ frames and applied it to a CNN detector with Grad-CAM and to Qwen vision–language models.
+  description: ""
+  role: "I conceived and led the project. I formulated the problem, designed the method, experiments and code, and wrote the reports and the manuscript. A student team under my supervision ran the experiments."
+  stack: ["PyTorch"]
   period: "2026 – present"
   repo: "https://github.com/nazrul-99/counterfactual-citation-audit"
   demo: ""
   featured: true
 
-- id: "predictorprobe"
-  title: "PredictorProbe: Is the I-JEPA predictor spatially grounded?"
+# No public code link for this project yet; set repo when there is one.
+- id: "nested-recall"
+  title: "A Tree Annotated, a Bag Evaluated: The Nested-Recall Gap in Document Layout Analysis"
+  ongoing: true
   pitch: >
-    JEPA models train a predictor to infer a hidden region's representation
-    from context and a positional query, then discard it. I query the frozen
-    predictor at a patch position and rank its output against every patch's
-    true representation, which gives localization accuracy with no labels or
-    training.
-  description: >
-    Two chance baselines, a positional-query ablation, and cross-image
-    controls bound the result. I designed the protocol and built the
-    codebase; the first real-weights run is complete. Undergraduates I
-    supervise run the experiments and the web instrument as their Final Year
-    Design Project.
-  role: "Protocol design and codebase; supervising the experiments"
-  stack: ["PyTorch", "Python"]
+    Document layout datasets annotate pages as trees: a text box sits inside a table cell, a caption sits inside a figure. The detectors trained on them are scored as bags of independent objects. This project asks whether that mismatch hides a measurable failure. On BaDLAD, a Bengali document-layout dataset, it defines containment with a geometric rule, and it compares the recall of nested and non-nested regions with pre-registered estimands on 14,365 held-out pages.
+  description: ""
+  role: "I conceived and led the project. I formulated the problem, designed the method, experiments and code, and wrote the reports and the manuscript. A student team under my supervision ran the experiments."
+  stack: []
   period: "2026 – present"
-  repo: "https://github.com/nazrul-99/jepa-spatial-probe"
+  repo: ""
   demo: ""
   featured: true
 

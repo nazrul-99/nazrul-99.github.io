@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PUBS = ROOT / "content" / "publications.yml"
 
 TYPES = ["conference", "journal", "workshop", "preprint", "thesis"]
-STATUSES = ["published", "in-press", "under-review", "in-preparation", "preprint"]
+STATUSES = ["published", "in-press", "under-review", "under-revision", "in-preparation", "preprint"]
 # Asked in this order. `code` renders as the Code pill (after PDF, before
 # Cite/DOI); validate.py requires every link to be absolute https and checks
 # that a github.com URL answers 200.

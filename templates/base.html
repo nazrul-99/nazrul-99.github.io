@@ -55,9 +55,9 @@
       <a class="nav-research{% if nav_current == 'research' %} active{% endif %}" href="{{ home | default('/') }}#research">Research</a>
       <a class="nav-publications{% if nav_current == 'publications' %} active{% endif %}" href="{{ home | default('/') }}#publications">Publications</a>
       <a class="nav-projects{% if nav_current == 'projects' %} active{% endif %}" href="{{ home | default('/') }}#projects">Projects</a>
-      {% if education.teaching %}<a class="nav-teaching" href="{{ home | default('/') }}#teaching">Teaching</a>{% endif %}
-      {% if education.honors %}<a class="nav-honors" href="{{ home | default('/') }}#honors">Honors</a>{% endif %}
-      {% if education.service %}<a class="nav-service" href="{{ home | default('/') }}#service">Service</a>{% endif %}
+      {% if education.teaching %}<a class="nav-teaching" href="{{ home | default('/') }}#teaching">Teaching</a> {% endif %}
+      {% if education.honors %}<a class="nav-honors" href="{{ home | default('/') }}#honors">Honors</a> {% endif %}
+      {% if education.service %}<a class="nav-service" href="{{ home | default('/') }}#service">Service</a> {% endif %}
       <a class="nav-contact" href="{{ home | default('/') }}#contact">Contact</a>
       <a href="/cv.pdf"{% if site.hide_cv_from_search %} rel="nofollow"{% endif %}>CV</a>
       <button id="theme-toggle" type="button" class="theme-toggle" hidden aria-pressed="false" aria-label="Toggle dark mode">{{ icons.theme() }}</button>

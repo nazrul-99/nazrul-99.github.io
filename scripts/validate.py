@@ -219,7 +219,7 @@ def check_research_threads(threads, earlier, project_ids):
 
 PUBLICATION_REQUIRED = ["id", "title", "authors", "year", "type", "status", "summary"]
 VALID_TYPES = {"conference", "journal", "workshop", "preprint", "thesis"}
-VALID_STATUSES = {"published", "in-press", "under-review", "in-preparation", "preprint"}
+VALID_STATUSES = {"published", "in-press", "under-review", "under-revision", "in-preparation", "preprint"}
 
 
 def is_suppressed(pub):
@@ -236,8 +236,9 @@ def check_publications(pubs):
         label = f"publications.yml[{p.get('id', '?')}]"
         require(p, PUBLICATION_REQUIRED, label)
         # venue is required unless the work has no venue yet (in-preparation)
-        # or is under review at a double-blind venue that must not be named
-        if p.get("status") not in ("in-preparation", "under-review"):
+        # or is under review or revision at a double-blind venue that must not
+        # be named
+        if p.get("status") not in ("in-preparation", "under-review", "under-revision"):
             require(p, ["venue"], label)
         pid = p.get("id")
         if pid in seen_ids:
@@ -255,9 +256,9 @@ def check_publications(pubs):
             fail(f"{label}: anonymized but has populated links {populated}")
 
         # Rule 4: under-review and not anonymized -- re-check venue policy.
-        if p.get("status") == "under-review" and not p.get("anonymized"):
+        if p.get("status") in ("under-review", "under-revision") and not p.get("anonymized"):
             warn(
-                f"{label}: status is under-review but anonymized is false -- "
+                f"{label}: status is {p['status']} but anonymized is false -- "
                 "re-check the venue's preprint policy"
             )
 

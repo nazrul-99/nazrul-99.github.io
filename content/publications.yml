@@ -7,7 +7,11 @@
 #                                 # leave "" for a double-blind venue: "Under review"
 #   year: 2027
 #   type: "conference"           # conference | journal | workshop | preprint | thesis
-#   status: "under-review"       # published | in-press | under-review | in-preparation | preprint
+#   status: "under-review"       # published | in-press | under-review | under-revision | in-preparation | preprint
+#                                # in-preparation with a venue: "In preparation for <venue> (<year>)"
+#   authors_note: ""             # optional; text after the author list
+#   role_note: ""                # optional; one line on my part, under the venue line
+#   supervised: false            # true: listed under "Supervised Student Work"
 #   anonymized: false            # current policy: every entry is public and linked
 #   equal_contribution: []       # 0-based indices into authors[], e.g. [0, 1]
 #   links:
@@ -25,10 +29,14 @@
 - id: "geotoken"
   title: "GeoToken: Differentiable 3D Voxel Tokenization for Geometric Spatial Reasoning in VLMs"
   authors: ["Md. Asiful Islam Miah", "Md. Nazrul Islam", "S M Taslim Uddin Raju", "Hamdi Altaheri"]
+  # Under revision after review (owner, 2026-12-11). The venue stays blank
+  # while it is listed under blind_venues in _source/private.yml; once it may
+  # be named, set venue and note: "final review" to render
+  # "Under revision (<venue>, final review)".
   venue: ""
   year: 2026
   type: "conference"
-  status: "under-review"
+  status: "under-revision"
   anonymized: false
   equal_contribution: [0, 1]
   links:
@@ -52,7 +60,7 @@
   anonymized: false
   equal_contribution: []
   links:
-    paper: "https://drive.google.com/file/d/1R4dmxaaMD1h1hkQ2uGMLXkFLr2CRSHqB/view?usp=drive_link"
+    paper: "https://drive.google.com/file/d/1R4dmxaaMD1h1hkQ2uGMLXkFLr2CRSHqB/view?usp=sharing"
   bibtex: |
     @inproceedings{islam2026low,
       author    = {Islam, Md. Nazrul and Belali, Md. Habibullah},
@@ -88,25 +96,30 @@
       year      = {2026}
     }
   note: "Accepted; Cox's Bazar, 18–20 December 2026"
+  # Student-led: listed under "Supervised Student Work" with the role line
+  # and the summary below it.
+  supervised: true
+  role_note: "Student-led work. The undergraduate authors did the study. My role was supervision and mentorship."
   summary: >
-    Fundus-image studies compare architectures under different protocols, so a
-    gap cannot be credited to the architecture. We trained seven
-    configurations on one fixed split per seed, using 4,217 images. Weighted
-    gated DenseNet-121 and ViT fusion reaches 94.26% mean accuracy, yet no
-    McNemar test favors it over either fusion baseline in any seed. An audit
-    finds 299–342 test images per seed share an inferred subject identifier
-    with training or validation data.
+    The study holds the evaluation protocol fixed and compares seven model
+    configurations on 4,217 four-class fundus images. Weighted gated fusion
+    has the highest observed mean accuracy (94.26 ± 1.49%), but no per-seed
+    McNemar test favors it over the other fusion models.
 
 - id: "bangla-ner-orthography"
   title: "Character Noise Makes Bangla NER Miss Entities, Not Mislabel Them"
+  # Lead author; the co-author list is not final (owner, 2026-12-11). When it
+  # is, list every author here, drop authors_note, and replace the public PDF,
+  # which names one author only.
   authors: ["Md. Nazrul Islam"]
-  venue: ""
+  authors_note: "(lead author); co-author list to be finalized"
+  # Planned venue: renders "In preparation for ACL Rolling Review (2027)".
+  venue: "ACL Rolling Review"
   year: 2027
   type: "conference"
-  # Not submitted yet; planned for 2027. If it goes to ARR, that allows a
-  # non-anonymous preprint unless the binding "no non-anonymous preprint"
-  # option is chosen on the submission form, so do not choose it while the
-  # PDF is public here.
+  # Not submitted yet; planned for 2027. ARR allows a non-anonymous preprint
+  # unless the binding "no non-anonymous preprint" option is chosen on the
+  # submission form, so do not choose it while the PDF is public here.
   status: "in-preparation"
   anonymized: false
   equal_contribution: []

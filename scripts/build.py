@@ -101,9 +101,12 @@ LINK_LABELS = {
 
 # Standing shown for work that is not yet published. _source/DESIGN.md sets
 # this as italic prose, the way a CV does it. Only in-preparation carries the
-# year: the others sit under a venue line that already names it.
+# year: the others sit under a venue line that already names it. An
+# in-preparation entry with a planned venue reads "In preparation for <venue>
+# (<year>)"; with no venue, "In preparation, <year>".
 STATUS_LABELS = {
     "under-review": "Under review",
+    "under-revision": "Under revision",
     "in-preparation": "In preparation, {year}",
     "in-press": "In press",
     "preprint": "Preprint",
@@ -121,7 +124,10 @@ def title_url(links):
     return next((str(links[key]).strip() for key in TITLE_LINK_ORDER if links.get(key)), "")
 
 
-def status_label(status, year):
+def status_label(status, year, venue=""):
+    venue = (venue or "").strip()
+    if status == "in-preparation" and venue:
+        return f"In preparation for {venue} ({year})"
     template = STATUS_LABELS.get(status)
     return template.format(year=year) if template else None
 
@@ -134,8 +140,14 @@ def venue_line(venue, year, status, note=""):
     whose rules forbid naming it next to a public preprint -- reads 'Under
     review'. The year is not appended when the venue string already carries
     it -- _source/PAPERS.md writes venues as 'Venue 2026'.
+
+    Work under revision after review reads 'Under revision', or, once the
+    venue may be named, 'Under revision (<venue>, <note>)'.
     """
     venue = (venue or "").strip()
+    if status == "under-revision":
+        parts = [part for part in (venue, (note or "").strip()) if part]
+        return f"Under revision ({', '.join(parts)})" if venue else "Under revision"
     if not venue:
         if status != "under-review":
             return ""
@@ -197,7 +209,15 @@ def view_publication(pub, site_name):
         "venue_line": venue_line(
             pub.get("venue", ""), pub.get("year"), pub.get("status"), pub.get("note", "")
         ),
-        "status_label": status_label(pub.get("status"), pub.get("year")),
+        "status_label": status_label(pub.get("status"), pub.get("year"), pub.get("venue", "")),
+        # Free text after the author list, e.g. "(lead author); co-author list
+        # to be finalized" while the list is still open.
+        "authors_note": (pub.get("authors_note") or "").strip(),
+        # One line on the author's part, under the venue line.
+        "role_note": (pub.get("role_note") or "").strip(),
+        # Student-led work the author supervised: listed under its own
+        # heading, "Supervised Student Work", after the main list.
+        "supervised": bool(pub.get("supervised", False)),
         "status": pub.get("status"),
         # venue line without the volume/pages note, for the thread -> paper line
         "venue_short": venue_line(pub.get("venue", ""), pub.get("year"), pub.get("status")),
@@ -251,7 +271,7 @@ def attach_related(threads, views_by_id):
             if view["status"] == "in-preparation":
                 text = view["status_label"] or "In preparation"
                 standing = text[0].lower() + text[1:]
-            elif view["venue_short"].startswith(("Submitted to", "Under review")):
+            elif view["venue_short"].startswith(("Submitted to", "Under review", "Under revision")):
                 standing = view["venue_short"][0].lower() + view["venue_short"][1:]
             else:
                 standing = view["venue_short"] or (view["status_label"] or "")
@@ -426,7 +446,8 @@ def build_context():
         "about_html": load_about_paragraphs(),
         "research_threads": research_threads,
         "earlier_work": earlier_work,
-        "publications_by_year": group_by_year(pub_views),
+        "publications_by_year": group_by_year([v for v in pub_views if not v.get("supervised")]),
+        "supervised_publications": [v for v in pub_views if v.get("supervised")],
         "projects": projects,
         "education": education,
         "news": news,

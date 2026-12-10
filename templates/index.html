@@ -16,7 +16,7 @@
   <div class="container about-grid">
     <div class="about-side">
       {% if site.portrait %}
-      <img class="portrait" src="{{ site.portrait }}" width="270" height="270" alt="">
+      <img class="portrait" src="{{ site.portrait }}" width="270" height="270" alt="Portrait of {{ site.name }}">
       {% endif %}
       <p class="about-name">{{ site.name }}</p>
       {% if aff[0] %}<p class="about-role">{{ aff[0] }}</p>{% endif %}
@@ -47,7 +47,7 @@
         <h2 class="label">News</h2>
         <ul class="news-list">
           {% for n in news[:5] %}
-          <li><span class="news-date">{{ n.date }}</span><span>{{ n.text }}{% if n.link %} {{ links.a(n.link, n.link_text or "More") }}{% endif %}</span></li>
+          <li><span class="news-date">{{ n.date }}</span> <span>{{ n.text }}{% if n.link %} {{ links.a(n.link, n.link_text or "More") }}{% endif %}</span></li>
           {% endfor %}
         </ul>
       </div>
@@ -70,6 +70,7 @@
               <strong>{{ d.degree }}</strong><br>
               {{ d.institution }}<br>
               <span class="meta">{{ d.period }}</span>
+              {% for line in (d.details if d.details is not string else [d.details]) if line %}<br><span class="edu-detail">{{ line }}</span>{% endfor %}
             </li>
             {% endfor %}
           </ul>
@@ -115,7 +116,7 @@
       <li class="tl-item">
         <article class="card">
           <h2 class="card-title">{{ links.maybe(e.title_url, e.title) }}</h2>
-          <p class="card-meta">{{ e.years }}{% if e.stack %} · {{ e.stack }}{% endif %}</p>
+          <p class="card-meta">{% if e.standing %}{{ e.standing }} · {% endif %}{{ e.years }}{% if e.stack %} · {{ e.stack }}{% endif %}</p>
           <p class="blurb">{{ e.line }}</p>
           {% if e.code or e.project %}
           <p class="card-actions">
@@ -133,28 +134,15 @@
 <section id="publications" class="section">
   <div class="container">
     <h1 class="section-title">Publications</h1>
-    <div class="pub-list">
-      {% set ns2 = namespace(equal=false) %}
-      {% for year, entries in publications_by_year %}
-      {% for pub in entries %}
-      {% if "*" in (pub.authors_html or "") %}{% set ns2.equal = true %}{% endif %}
-      {% include "_pub_entry.html" %}
-      {% endfor %}
-      {% endfor %}
-    </div>
-    {% if ns2.equal %}<p class="footnote">* Equal contribution.</p>{% endif %}
+    {% include "_pub_list.html" %}
   </div>
 </section>
 
 <section id="projects" class="section">
   <div class="container">
     <h1 class="section-title">Projects</h1>
-    <div class="card-grid">
-      {% for project in projects %}
-      {% set full = false %}
-      {% include "_project_card.html" %}
-      {% endfor %}
-    </div>
+    {% set full = false %}
+    {% include "_project_grid.html" %}
   </div>
 </section>
 
