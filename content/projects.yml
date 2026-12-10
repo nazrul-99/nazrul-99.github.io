@@ -11,7 +11,7 @@
 #   period: "2025"
 #   repo: "https://github.com/user/repo"  # renders as the Code pill; "" if none
 #   ongoing: false                        # true: listed under "Ongoing Research Projects"
-#   subtitle: ""                          # optional; one line under the title
+#   short_title: ""                       # optional; the card heading, with the full title under it
 #   demo: ""
 #   featured: true
 #
@@ -37,7 +37,8 @@
 
 - id: "faithaudit"
   title: "FaithAudit: Do Deepfake Detectors Use the Regions They Cite? An Artifact-Free Counterfactual Audit of Region Explanations in Vision–Language and CNN Forgery Detectors"
-  subtitle: "Short title: FaithAudit: Do Deepfake Detectors Look Where They Point?"
+  # The card heading; the full title is shown under it in smaller type.
+  short_title: "FaithAudit: Do Deepfake Detectors Look Where They Point?"
   ongoing: true
   pitch: >
     Explainable forgery detectors are scored for plausibility or localization overlap, never for whether the cited region drives the verdict. This project tests that with counterfactuals that contain no synthetic pixels: every face-swap frame has a frame-aligned authentic twin, so the authentic region spliced back in is the counterfactual, and an identity splice controls for the seam. Phase 1 (October 2026) built the audit on 8,479 paired FaceForensics++ frames and applied it to a CNN detector with Grad-CAM and to Qwen vision–language models.

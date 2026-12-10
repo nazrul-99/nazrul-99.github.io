@@ -118,6 +118,7 @@
           <h2 class="card-title">{{ links.maybe(e.title_url, e.title) }}</h2>
           <p class="card-meta">{% if e.standing %}{{ e.standing }} · {% endif %}{{ e.years }}{% if e.stack %} · {{ e.stack }}{% endif %}</p>
           <p class="blurb">{{ e.line }}</p>
+          {% if e.role %}<p class="role-line"><span class="role-label">Role.</span> {{ e.role }}</p>{% endif %}
           {% if e.code or e.project %}
           <p class="card-actions">
             {% if e.code %}{{ links.a(e.code, "Code", "btn-pill") }}{% endif %}

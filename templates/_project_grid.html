@@ -6,7 +6,7 @@
 {% set others = projects | rejectattr("ongoing") | list %}
 {% if ongoing %}
 <h2 class="subsection-title">Ongoing Research Projects</h2>
-<div class="card-grid">
+<div class="project-stack">
   {% for project in ongoing %}{% include "_project_card.html" %}{% endfor %}
 </div>
 {% endif %}

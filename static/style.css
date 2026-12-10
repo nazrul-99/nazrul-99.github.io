@@ -472,7 +472,12 @@ main > .section:nth-child(even) .cite pre { background: var(--card-bg); }
 /* A role line and, in "Supervised Student Work", a short summary under the
    venue line. */
 .pub-role { font-size: .95rem; margin-bottom: .25rem; }
-.project-role { font-size: .95rem; }
+
+/* "Role." line on ongoing research projects (Research and Projects): the
+   label in the Reported/Found style, the sentence after it. */
+.role-line { font-size: .95rem; }
+.role-label { font-weight: 700; color: var(--heading); }
+.timeline .role-line { margin-top: -.25rem; }
 .pub-summary { font-size: .95rem; color: var(--text); margin-bottom: .25rem; }
 
 /* A heading inside a section: "Supervised Student Work" under Publications,
@@ -509,7 +514,24 @@ main > .section:nth-child(even) .cite pre { background: var(--card-bg); }
   border-radius: 4px;
 }
 
-main > .section:nth-child(even) .tag { background: var(--body-bg); }
+/* Tags sit on a card, so they take the off-card tint to stay visible. */
+.card .tag { background: var(--section-alt); }
+
+/* Grid cards: equal heights in a row, tags and the Code pill at the bottom
+   so the pills line up. */
+.card-grid { align-items: stretch; }
+.project-card { display: flex; flex-direction: column; }
+.project-foot { margin-top: auto; }
+.project-foot .tags { margin-top: .25rem; }
+.project-fulltitle { font-size: .9rem; line-height: 1.45; margin-bottom: .5rem; }
+
+/* Ongoing research projects: one wide card per row. Heading, meta line and
+   Code pill on the left; text and role on the right. */
+.project-stack { display: grid; gap: 30px; }
+.project-wide { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 0 2.5rem; }
+.project-wide .card-title { font-size: 1.3rem; }
+.project-wide .card-actions { margin-top: .25rem; }
+.project-body > :last-child { margin-bottom: 0; }
 
 /* --- Contact and footer -------------------------------------------------- */
 
@@ -527,6 +549,11 @@ main > .section:nth-child(even) .tag { background: var(--body-bg); }
 .site-footer p { margin: 0; }
 
 /* --- Responsive ---------------------------------------------------------- */
+
+@media (max-width: 991px) {
+  .project-wide { grid-template-columns: 1fr; }
+  .project-wide .card-actions { margin: 0 0 1rem; }
+}
 
 @media (max-width: 767px) {
   /* The wrapped navbar is ~135px tall on a phone. Sticky, it would cover a
