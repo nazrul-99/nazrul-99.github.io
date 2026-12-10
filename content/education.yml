@@ -33,11 +33,7 @@ degrees:
   - degree: "B.Sc. in Computer Science & Engineering"
     institution: "Khulna University of Engineering & Technology (KUET), Khulna, Bangladesh"
     period: "January 2018 – February 2023"
-    # As printed on the certificate and transcript. The transcript gives no
-    # rank and no percentile, so neither is stated.
-    details:
-      - "CGPA 3.68 / 4.00 (25 of the 127 students in the class had an equal or better CGPA)."
-      - "Thesis: BCI-Oriented EEG Signal Analysis and Classification (joint thesis with Towsif Ahamed Labib; supervisor: Prof. Dr. M. M. A. Hashem)."
+    # No CGPA or thesis line on the website (owner, 2026-12-11).
 
 teaching:
   - role: "Lecturer"
