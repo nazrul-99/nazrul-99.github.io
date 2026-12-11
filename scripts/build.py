@@ -142,12 +142,14 @@ def venue_line(venue, year, status, note=""):
     it -- _source/PAPERS.md writes venues as 'Venue 2026'.
 
     Work under revision after review reads 'Under revision', or, once the
-    venue may be named, 'Under revision (<venue>, <note>)'.
+    venue may be named, 'Under revision after review at <venue>, <note>'.
     """
     venue = (venue or "").strip()
     if status == "under-revision":
-        parts = [part for part in (venue, (note or "").strip()) if part]
-        return f"Under revision ({', '.join(parts)})" if venue else "Under revision"
+        if not venue:
+            return "Under revision"
+        line = f"Under revision after review at {venue}"
+        return f"{line}, {note}" if note else line
     if not venue:
         if status != "under-review":
             return ""

@@ -29,11 +29,9 @@
 - id: "geotoken"
   title: "GeoToken: Differentiable 3D Voxel Tokenization for Geometric Spatial Reasoning in VLMs"
   authors: ["Md. Asiful Islam Miah", "Md. Nazrul Islam", "S M Taslim Uddin Raju", "Hamdi Altaheri"]
-  # Under revision after review (owner, 2026-12-11). The venue stays blank
-  # while it is listed under blind_venues in _source/private.yml; once it may
-  # be named, set venue and note: "final review" to render
-  # "Under revision (<venue>, final review)".
-  venue: ""
+  # Renders "Under revision after review at AAAI 2027, co-first author"
+  # (owner's wording, 2026-12-11; the owner chose to name the venue).
+  venue: "AAAI 2027"
   year: 2026
   type: "conference"
   status: "under-revision"
@@ -42,7 +40,7 @@
   links:
     paper: "https://drive.google.com/file/d/1ELj4VhWy8dj_DHJAQdN-i3FPRE4wxLzI/view?usp=sharing"
   bibtex: ""
-  note: ""
+  note: "co-first author"
   summary: >
     We built a 1B-parameter spatial vision-language model. It lifts a single
     RGB image into a metric point cloud. A soft clustering compresses the cloud
