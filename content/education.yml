@@ -60,14 +60,11 @@ honors:
   - title: "Ranked 10th globally and 1st among Bangladeshi teams, Indian Rover Design Challenge (IRDC) 2020"
     organisation: "Mars Society South Asia — Team Durbar, KUET"
     years: "2020"
-  # Name and figures as printed on the two KUET certificates ("Dean's List";
+  # Name as printed on the two KUET certificates ("Dean's List";
   # the words "Dean's Award" are not on them).
   - title: "Dean's List"
     organisation: "Faculty of Electrical and Electronic Engineering, KUET"
     years: "Academic Sessions 2018–2019 and 2019–2020"
-    bullets:
-      - "Academic Session 2018–2019 (Second Year): GPA 3.76 / 4.00."
-      - "Academic Session 2019–2020 (Third Year): GPA 3.87 / 4.00."
 
 # CV § LEADERSHIP & VOLUNTEER EXPERIENCE: the club role and the rover team.
 # The supervision line is a bullet of the SEU lecturer role under teaching:. Order here does not matter: build.py sorts every timeline by
