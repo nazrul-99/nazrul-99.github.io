@@ -25,6 +25,10 @@ alternate_names:
 # pages stay indexed; visitors still download the CV as before. Set while
 # papers are under double-blind review; false lets search engines index it.
 hide_cv_from_search: true
+# false: hide the "Download CV" pill in About and the CV link in the nav
+# (2026-12-12, until the CV is corrected). /cv.pdf itself is still built and
+# served. true, or a missing line, shows both.
+show_cv: false
 # Split on " — ": the part before is the role line, the part after the
 # institution line in About (DESIGN.md v2).
 affiliation: "Lecturer, CSE — Southeast University, Dhaka"

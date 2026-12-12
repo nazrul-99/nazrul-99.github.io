@@ -59,7 +59,7 @@
       {% if education.honors %}<a class="nav-honors" href="{{ home | default('/') }}#honors">Honors</a> {% endif %}
       {% if education.service %}<a class="nav-service" href="{{ home | default('/') }}#service">Service</a> {% endif %}
       <a class="nav-contact" href="{{ home | default('/') }}#contact">Contact</a>
-      <a href="/cv.pdf"{% if site.hide_cv_from_search %} rel="nofollow"{% endif %}>CV</a>
+      {% if site.show_cv is not defined or site.show_cv %}<a href="/cv.pdf"{% if site.hide_cv_from_search %} rel="nofollow"{% endif %}>CV</a>{% endif %}
       <button id="theme-toggle" type="button" class="theme-toggle" hidden aria-pressed="false" aria-label="Toggle dark mode">{{ icons.theme() }}</button>
     </nav>
   </div>

@@ -33,7 +33,9 @@
         {% if site.linkedin %}<li>{{ links.a(site.linkedin, icons.linkedin(), aria_label="LinkedIn") }}</li>{% endif %}
         {% if site.orcid %}<li>{{ links.a(site.orcid, icons.orcid(), aria_label="ORCID") }}</li>{% endif %}
       </ul>
+      {% if site.show_cv is not defined or site.show_cv %}
       <p class="about-cv"><a class="btn-pill" href="/cv.pdf"{% if site.hide_cv_from_search %} rel="nofollow"{% endif %} download>Download CV</a></p>
+      {% endif %}
     </div>
     <div class="about-main">
       <h1 class="section-title">Biography</h1>
